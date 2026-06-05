@@ -1,0 +1,28 @@
+services:
+  minio:
+    image: quay.io/minio/minio:latest
+    container_name: minio-server
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - ${HOME}/minio/data:/mnt/data
+    command: minio server /mnt/data --console-address ":9001"
+    restart: unless-stopped
+
+  minio-legacy:
+    image: quay.io/minio/minio:RELEASE.2024-01-16T16-07-38Z
+    container_name: minio-legacy
+    ports:
+      - "9002:9000"
+      - "9003:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - ${HOME}/minio/data-legacy:/mnt/data
+    command: minio server /mnt/data --console-address ":9001"
+    restart: unless-stopped

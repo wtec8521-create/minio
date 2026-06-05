@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Ambiente e segredos
+.env
+
+# Banco de dados
+*.db
+
+# Editor
+.vscode/
+
+# Python version
+.python-version

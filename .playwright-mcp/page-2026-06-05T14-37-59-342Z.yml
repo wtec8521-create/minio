@@ -1,0 +1,112 @@
+- generic [ref=e94]:
+  - generic [ref=e96]:
+    - generic [ref=e97] [cursor=pointer]:
+      - img [ref=e99]
+      - img [ref=e104]
+    - generic [ref=e128]:
+      - button "Create Bucket" [ref=e129] [cursor=pointer]:
+        - generic [ref=e130]:
+          - img [ref=e132]
+          - generic [ref=e137]: Create Bucket
+      - generic [ref=e138]:
+        - generic [ref=e141]:
+          - img [ref=e143]
+          - textbox "Filter Buckets" [ref=e149]
+        - generic [ref=e151]: Buckets
+        - button "contratos" [ref=e156] [cursor=pointer]:
+          - generic [ref=e157]:
+            - img [ref=e159]
+            - generic [ref=e162]: contratos
+      - separator [ref=e163]
+      - generic [ref=e164]:
+        - link "Documentation" [ref=e165] [cursor=pointer]:
+          - /url: https://docs.min.io/community/minio-object-store/index.html?ref=con
+          - generic [ref=e166]:
+            - img [ref=e168]
+            - generic [ref=e173]: Documentation
+        - button "License" [ref=e174] [cursor=pointer]:
+          - generic [ref=e175]:
+            - generic [ref=e176]:
+              - img [ref=e177]
+              - img [ref=e182]
+            - generic [ref=e187]: License
+        - separator [ref=e188]
+        - button "Sign Out" [ref=e189] [cursor=pointer]:
+          - generic [ref=e190]:
+            - img [ref=e192]
+            - generic [ref=e198]: Sign Out
+  - main [ref=e199]:
+    - generic [ref=e200]:
+      - generic [ref=e202]: Object Browser
+      - generic [ref=e206]:
+        - img [ref=e208]
+        - textbox "Start typing to filter objects in the bucket" [ref=e214]
+      - generic [ref=e216]:
+        - button [ref=e217] [cursor=pointer]:
+          - img [ref=e219]
+        - button [ref=e226] [cursor=pointer]:
+          - img [ref=e228]
+    - generic [ref=e234]:
+      - generic [ref=e237]:
+        - generic [ref=e238]:
+          - img [ref=e241]
+          - generic [ref=e244]:
+            - heading "contratos" [level=1] [ref=e245]
+            - generic [ref=e247]:
+              - generic [ref=e248]:
+                - text: "Created on:"
+                - strong [ref=e249]: Fri, Jun 05 2026 11:06:03 (GMT-3)
+              - generic [ref=e250]:
+                - text: "Access:"
+                - strong [ref=e251]: PRIVATE
+              - generic [ref=e252]: 93.2 KiB - 1 Object
+        - generic [ref=e253]:
+          - button "Rewind" [disabled] [ref=e256]:
+            - generic [ref=e257]: Rewind
+            - img [ref=e260]
+          - button "Refresh" [ref=e266] [cursor=pointer]:
+            - generic [ref=e267]: Refresh
+            - img [ref=e269]
+          - button "Upload" [ref=e276] [cursor=pointer]:
+            - generic [ref=e277]: Upload
+            - img [ref=e279]
+      - generic [ref=e285]:
+        - button "Choose File" [ref=e286]
+        - generic [ref=e287]:
+          - generic [ref=e288]:
+            - generic [ref=e290]:
+              - generic [ref=e291]:
+                - button [ref=e292] [cursor=pointer]:
+                  - img [ref=e293]
+                - link "contratos" [ref=e297] [cursor=pointer]:
+                  - /url: /browser/contratos
+                - button [ref=e298] [cursor=pointer]:
+                  - img [ref=e300]
+              - button "Create new path" [ref=e306] [cursor=pointer]:
+                - generic [ref=e307]: Create new path
+                - img [ref=e309]
+            - generic [ref=e317]:
+              - generic:
+                - grid:
+                  - row "name last_modified size" [ref=e318]:
+                    - columnheader [ref=e319]
+                    - columnheader "name" [ref=e324] [cursor=pointer]:
+                      - generic [ref=e325]:
+                        - img [ref=e326]
+                        - generic [ref=e328]: Name
+                    - columnheader "last_modified" [ref=e329] [cursor=pointer]:
+                      - generic [ref=e331]: Last Modified
+                    - columnheader "size" [ref=e332] [cursor=pointer]:
+                      - generic [ref=e334]: Size
+                  - rowgroup "grid" [ref=e335]:
+                    - row "row" [ref=e336]:
+                      - row "row" [ref=e337]:
+                        - gridcell [ref=e338]
+                        - gridcell "WhatsApp Image 2026-05-21 at 16.01.21.jpeg" [ref=e342]:
+                          - generic [ref=e344]:
+                            - img [ref=e345]
+                            - generic [ref=e351]: WhatsApp Image 2026-05-21 at 16.01.21.jpeg
+                        - gridcell "Today, 11:06" [ref=e352]
+                        - gridcell "93.2 KiB" [ref=e353]
+          - button [ref=e354] [cursor=pointer]:
+            - img [ref=e356]

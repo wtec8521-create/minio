@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contratos - MinIO</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+    h1 { font-size: 1.5rem; margin-bottom: 24px; }
+    h2 { font-size: 1.1rem; margin-top: 32px; }
+    input[type="file"] { display: block; margin-bottom: 10px; }
+    button { padding: 8px 16px; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+    a { color: #0066cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    #mensagem { margin-top: 10px; color: green; }
+  </style>
+</head>
+<body>
+  <h1>Contratos</h1>
+
+  <h2>Upload de arquivo</h2>
+  <input type="file" id="arquivo" accept=".pdf" />
+  <button onclick="fazerUpload()">Enviar</button>
+  <p id="mensagem"></p>
+
+  <h2>Arquivos enviados</h2>
+  <ul id="lista"></ul>
+
+  <script>
+    const API = "http://localhost:8000";
+
+    async function carregarArquivos() {
+      const res = await fetch(`${API}/arquivos`);
+      const arquivos = await res.json();
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+
+      for (const arq of arquivos) {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span>${arq.nome}</span>
+          <div>
+            <a href="#" onclick="visualizar(${arq.id}); return false;">Visualizar</a>
+            &nbsp;|&nbsp;
+            <a href="#" style="color:red" onclick="deletar(${arq.id}); return false;">Excluir</a>
+          </div>
+        `;
+        lista.appendChild(li);
+      }
+    }
+
+    async function fazerUpload() {
+      const input = document.getElementById("arquivo");
+      const mensagem = document.getElementById("mensagem");
+
+      if (!input.files.length) {
+        mensagem.textContent = "Selecione um arquivo.";
+        mensagem.style.color = "red";
+        return;
+      }
+
+      const form = new FormData();
+      form.append("arquivo", input.files[0]);
+
+      const res = await fetch(`${API}/upload`, { method: "POST", body: form });
+      const data = await res.json();
+
+      mensagem.textContent = `"${data.nome}" enviado com sucesso!`;
+      mensagem.style.color = "green";
+      input.value = "";
+      carregarArquivos();
+    }
+
+    async function visualizar(id) {
+      const res = await fetch(`${API}/visualizar/${id}`);
+      const data = await res.json();
+      window.open(data.url, "_blank");
+    }
+
+    async function deletar(id) {
+      if (!confirm("Deseja excluir este arquivo?")) return;
+      await fetch(`${API}/arquivos/${id}`, { method: "DELETE" });
+      carregarArquivos();
+    }
+
+    carregarArquivos();
+  </script>
+</body>
+</html>
